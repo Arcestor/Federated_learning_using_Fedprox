@@ -1,0 +1,45 @@
+services:
+  client_1:
+    build:
+      context: .
+    # flask requires SIGINT to stop gracefully
+    # (default stop signal from Compose is SIGTERM)
+    stop_signal: SIGINT
+    ports:
+      - '8000:8000'
+    volumes:
+      - .:/app  # Mount current directory to /app so data is visible
+    environment:
+      - FLASK_RUN_PORT=8000
+      - PYTHONUNBUFFERED=1
+
+  client_2:
+    build:
+      context: .
+    # flask requires SIGINT to stop gracefully
+    # (default stop signal from Compose is SIGTERM)
+    stop_signal: SIGINT
+    ports:
+      - '8800:8000'
+    volumes:
+      - .:/app  # Mount current directory to /app so data is visible
+    environment:
+      - FLASK_RUN_PORT=8000
+      - PYTHONUNBUFFERED=1
+
+  server:
+    build:
+      context: .
+    # flask requires SIGINT to stop gracefully
+    # (default stop signal from Compose is SIGTERM)
+    stop_signal: SIGINT
+    ports:
+      - '9000:8000'
+    volumes:
+      - .:/app  # Mount current directory to /app so data is visible
+    environment:
+      - FLASK_RUN_PORT=8000
+      - PYTHONUNBUFFERED=1
+
+
+
